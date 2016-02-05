@@ -1,1 +1,76 @@
-middleware.js
+## What is a middleware?
+
+A middleware is any number of functions that are invoked before, after o during a phase in a software layer.
+
+## What does this library do?
+
+* Provides the facility to add middlewares to any phase and sub-phases.
+* It executes all the middlewares linked to each phase.
+* On each phase executes an array of functions or promises in sequential order passing each result to the next function.
+
+
+## Phases and Sub-phases
+
+**Phases** : Right now the middleware only support the 'route' phase. But just modifying the phases object you can create new phases. Check this documentation for it: @TODO link to the How to add a new phase.
+
+**Sub-phases** : For each phase there are three sub-phases:
+
+  1. **before**: It executes the middleware before the selected phase, for example if you want to execute the middleware before the given phase.
+  2. **during**: It executes the middleware during the selected phase. 
+  3. **after**: It executes the middleware after the selected phase. 
+
+
+
+## How to create a Middleware
+
+Basically a Middleware is an object with two main functions:
+
+* run(): function that will be executed in the middleware service in the given phase.
+* errorHandler(): this is optional, this function will be executed if the run function fails.
+  **important**, if an error occurs and: 
+  - if the errorHandler is not defined, the execution of all the middlewares will be stopped and will return an error.
+  - if the errorHandler throws an error, the execution of all the middlewares will be stopped and will return an error.
+  - if the errorHandler doesn't throw an error and returns a value, the execution of the middlewares will continue. This give us the availability to recover of the error and continue with the flow.
+
+
+for example:
+
+This is the authentication middleware defined in ju-shared/jwt/auth-provider :  
+  
+
+```javascript
+{
+    var _self = this;
+    var Middleware = {};
+
+    /**
+     * Defines and returns a promise that validates the authentication
+     * @param {Object }controllerInfo - controller/route information
+     * @returns {Promise}
+     */
+   Middleware.run = function (controllerInfo) {
+        return new Promise(function(resolve, reject) {
+            if (!controllerInfo.needAuthentication || (controllerInfo.needAuthentication && _self.isTokenValid())) {
+                resolve(true);
+            }
+            else {
+                reject(new Error(ERROR_INVALID_TOKEN));
+            }
+        });
+    };
+
+
+    /**
+     * Redirects to opts.redirectURL when the authentication fails
+     * @param {Error}
+     */
+    Middleware.errorHandler = function (error) {
+        log('AuthProvider: Error handled, token invalid, redirect to login page '+ _self.redirectURL);
+        window.location.href = _self.redirectURL;
+        throw error;
+    };
+
+    return Middleware;
+}
+
+```
