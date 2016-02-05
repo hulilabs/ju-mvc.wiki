@@ -1,3 +1,15 @@
+## Content
+* [What is a middleware?](#what-is-a-middleware)
+* [What does this library do?](#what-does-this-library-do)
+* [Phases and Sub-phases](#phases-and-sub-phases)
+* [How to create a Middleware](#how-to-create-a-middleware)
+  * [ 1. Create the middleware object](#1-create-the-middleware-object)
+  * [ 2. Add the middleware](#2-add-the-middleware)
+* [How to add a custom phase](#how-to-add-a-custom-phase)
+  * [ 1. Update the PHASE object](#1-update-the-phase-object)
+  * [ 2. Integrate the middleware](#2-integrate-the-middleware)
+
+
 ## What is a middleware?
 
 A middleware is any number of functions that are invoked before, after o during a phase in a software layer.
@@ -87,7 +99,7 @@ This is the authentication middleware defined in ju-shared/jwt/auth-provider :
  middleware.add(newMiddlewareObject, Middleware.PHASES.ROUTE, Middleware.SUBPHASES.BEFORE);
 ```
 
-## How to add a phase
+## How to add a custom phase
 
 ### 1. Update the PHASE object
 
