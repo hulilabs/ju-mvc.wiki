@@ -23,7 +23,7 @@ A middleware is any number of functions that are invoked before, after o during 
 
 ## How to create a Middleware
 
-### Create the middleware object.
+### 1. Create the middleware object.
 
 Basically a Middleware is an object with two main functions:
 
@@ -77,10 +77,10 @@ This is the authentication middleware defined in ju-shared/jwt/auth-provider :
 
 ```
 
-### Add the middleware
+### 2. Add the middleware
 
-1. Make sure the middleware is already instanciated.
-2. Call the add function with the middleware object, the phase and sub-phase where you want to execute it.
+  1. Make sure the middleware is already instanciated.
+  2. Call the add function with the middleware object, the phase and sub-phase where you want to execute it.
 
 ```javascript
  /** Adding middleware to handle authentication **/
@@ -89,7 +89,7 @@ This is the authentication middleware defined in ju-shared/jwt/auth-provider :
 
 ## How to add a phase
 
-1. Update the PHASE object
+### 1. Update the PHASE object
 
 Add a new key/value to the PHASES object:
 
@@ -104,7 +104,7 @@ Middleware.classMembers({
 
 ```
 
-2. Integrate the middleware 
+### 2. Integrate the middleware
 
 Integrate the middleware in the code to execute the phase in the desired place or moment.
 
