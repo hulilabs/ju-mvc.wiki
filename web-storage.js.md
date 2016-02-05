@@ -1,5 +1,13 @@
 Wrapper library that exposes an API to interact with the browser local storage and falls back on cookies.
 
+
+## Content
+
+* [API](#api)
+* [Storage Event](#storage-event)
+  * [How to listen the event?](#how-to-listen-the-event)
+  * [Event Handler](#event-handler)
+
 ## API:
 
 ```javascript
