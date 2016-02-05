@@ -16,16 +16,18 @@ A middleware is any number of functions that are invoked before, after o during 
 **Sub-phases** : For each phase there are three sub-phases:
 
   1. **before**: It executes the middleware before the selected phase, for example if you want to execute the middleware before the given phase.
-  2. **during**: It executes the middleware during the selected phase. 
+  2. **during**: It executes the middleware during the selected phase. DEFAULT sub-phase when it is not provided
   3. **after**: It executes the middleware after the selected phase. 
 
 
 
 ## How to create a Middleware
 
+### Create the middleware object.
+
 Basically a Middleware is an object with two main functions:
 
-* run(): function that will be executed in the middleware service in the given phase.
+* run(): preferably a promise but it could be a function, that will be executed in the middleware service in the given phase.
 * errorHandler(): this is optional, this function will be executed if the run function fails.
   **important**, if an error occurs and: 
   - if the errorHandler is not defined, the execution of all the middlewares will be stopped and will return an error.
@@ -73,4 +75,14 @@ This is the authentication middleware defined in ju-shared/jwt/auth-provider :
     return Middleware;
 }
 
+```
+
+### Add the middleware
+
+1. Make sure the middleware is already instanciated.
+2. Call the add function with the middleware object, the phase and sub-phase where you want to execute it.
+
+```javascript
+ /** Adding middleware to handle authentication **/
+ middleware.add(newMiddlewareObject, Middleware.PHASES.ROUTE, Middleware.SUBPHASES.BEFORE);
 ```
