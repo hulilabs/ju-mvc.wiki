@@ -86,3 +86,32 @@ This is the authentication middleware defined in ju-shared/jwt/auth-provider :
  /** Adding middleware to handle authentication **/
  middleware.add(newMiddlewareObject, Middleware.PHASES.ROUTE, Middleware.SUBPHASES.BEFORE);
 ```
+
+## How to add a phase
+
+1. Update the PHASE object
+
+Add a new key/value to the PHASES object:
+
+```javascript
+Middleware.classMembers({
+		/**
+		 * @constant {Object} PHASES - enum to define all the phases
+		 */
+		PHASES : {
+			ROUTE : 'route'
+		},
+
+```
+
+2. Integrate the middleware 
+
+Integrate the middleware in the code to execute the phase in the desired place or moment.
+
+for example:
+
+```javascript
+middleware.run(Middleware.PHASES.ROUTE, Middleware.SUBPHASES.BEFORE, params, function onSuccessCallback(result) { }, function onErrorCallback(result) { });
+```
+
+The callback functions are optional.
