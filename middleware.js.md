@@ -5,9 +5,9 @@
 * [How to create a Middleware](#how-to-create-a-middleware)
   * [ 1. Create the middleware object](#1-create-the-middleware-object)
   * [ 2. Add the middleware](#2-add-the-middleware)
+* [How to add a default phase](#how-to-add-a-default-phase)
 * [How to add a custom phase](#how-to-add-a-custom-phase)
-  * [ 1. Update the PHASE object](#1-update-the-phase-object)
-  * [ 2. Integrate the middleware](#2-integrate-the-middleware)
+* [How to integrate the new phases](#integrate-the-middleware)
 
 
 ## What is a middleware?
@@ -98,10 +98,9 @@ This is the authentication middleware defined in ju-shared/jwt/auth-provider :
  /** Adding middleware to handle authentication **/
  middleware.add(newMiddlewareObject, Middleware.PHASES.ROUTE, Middleware.SUBPHASES.BEFORE);
 ```
+## How to add a default phase
 
-## How to add a custom phase
-
-### 1. Update the PHASE object
+**Update the PHASE object**
 
 Add a new key/value to the PHASES object:
 
@@ -116,7 +115,22 @@ Middleware.classMembers({
 
 ```
 
-### 2. Integrate the middleware
+## How to add a custom phase
+
+**Use the addPhase method.**
+
+```javascript
+
+var customPhase = {
+    name : 'render',
+    subPhases : ['subPhase1', 'subPhase2']
+};
+
+middleware.addPhase(customPhase);
+
+```
+
+## Integrate the middleware
 
 Integrate the middleware in the code to execute the phase in the desired place or moment.
 
